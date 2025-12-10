@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model EmailAnalysis {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  subject           String?
+  sender            String?
+  rawText           String   // full email body/text
+  phishingScore     Float    // 0–100
+  riskLevel         String   // "Low" | "Medium" | "High"
+  category          String   // e.g. "Credential Harvesting", etc.
+  explanation       String   // LLM explanation
+  suspiciousPhrases String   // JSON string array of suspicious phrases
+  similarTemplates  String?  // JSON string of similar template IDs + scores
+  metadata          String?  // JSON string for additional metadata
+}
+
+model PhishingTemplate {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String
+  text        String
+  createdAt   DateTime @default(now())
+}
